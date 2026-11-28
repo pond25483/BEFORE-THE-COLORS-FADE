@@ -2776,3 +2776,34 @@ html {
   background: radial-gradient(circle, #fff 0 12%, var(--c) 30%, transparent 68%); filter: drop-shadow(0 0 8px var(--c)); }
 .wisp.got { pointer-events: none; transform: scale(.55); transition: left 1.3s cubic-bezier(.6,0,.3,1), top 1.3s cubic-bezier(.6,0,.3,1), transform 1s, opacity 1.2s; }
 .arena.lit .wisp { opacity: 0; }
+
+/* ▶ หน้าจดหมาย: จัดให้ซองและจดหมายอยู่กึ่งกลางจอพอดี (ทั้งตอนพับอยู่และตอนกดเปิด)
+      ใช้เลเยอร์เต็มจอแบ่ง 3 แถว: ข้อความด้านบน | กระดาษ (กลางจอ) | ปุ่มด้านล่าง
+      แถวบนและล่างสูงเท่ากันเสมอ กระดาษจึงไม่ขยับตามความยาวข้อความหรือปุ่ม */
+#letter:target {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: minmax(150px,1fr) auto minmax(150px,1fr);
+  justify-items: center;
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  padding: 56px 22px;
+  overflow-y: auto;
+  margin: 0;
+}
+#letter::before { inset: 14% 4%; }
+#letter .small,
+#letter .paper,
+#letter .go,
+#letter .back { grid-column: 1; }
+#letter .small { grid-row: 1; align-self: end; margin: 0 0 22px; }
+#letter .paper { grid-row: 2; align-self: center; }
+#letter .go { grid-row: 3; align-self: start; margin-top: 26px; }
+#letter .back { grid-row: 3; align-self: end; margin-top: 0; }
+
+/* ▶ มินิเกมสวนสีเทา: ดอกไม้ทั้ง 6 ดอกเรียงแถวเดียวกัน (ย่อขนาดตามความกว้างจอ) */
+#mg1 .game { width: min(100%,520px); }
+.garden { flex-wrap: nowrap; justify-content: center; gap: 0 clamp(4px,1.6vw,14px); }
+.fl { flex: 1 1 0; min-width: 0; padding: 4px 0; }
+.fl b { font-size: clamp(34px,10.5vw,60px); }
